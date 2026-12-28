@@ -15,7 +15,9 @@ Choose **one** way:
 
 | Way | Best for | Download |
 | --- | --- | --- |
-| **A. Installer** (easiest) | Windows users | [TrendSwell.Setup.1.0.0.exe](https://github.com/getcurrentai/trendswell-opensource/releases/download/v1.0.0/TrendSwell.Setup.1.0.0.exe) |
+| **A. Installer** (easiest) | Windows | [TrendSwell.Setup.1.0.0.exe](https://github.com/getcurrentai/trendswell-opensource/releases/download/v1.0.0/TrendSwell.Setup.1.0.0.exe) |
+| | Mac with Apple chip (M1 or newer) | [TrendSwell-1.0.0-arm64.dmg](https://github.com/getcurrentai/trendswell-opensource/releases/download/v1.0.0/TrendSwell-1.0.0-arm64.dmg) |
+| | Mac with Intel chip | [TrendSwell-1.0.0.dmg](https://github.com/getcurrentai/trendswell-opensource/releases/download/v1.0.0/TrendSwell-1.0.0.dmg) |
 | **B. ZIP file** | Running the code, Windows or Mac | [trendswell-opensource.zip](https://github.com/getcurrentai/trendswell-opensource/releases/download/v1.0.0/trendswell-opensource.zip) |
 | **C. Git** | Developers | See [way C](#way-c-git) |
 
@@ -24,10 +26,26 @@ to a GitHub account that has access to this project.
 
 ### Way A: Installer
 
+You do not need Node.js, npm or any command.
+
+**On Windows:**
+
 1. Download [TrendSwell.Setup.1.0.0.exe](https://github.com/getcurrentai/trendswell-opensource/releases/download/v1.0.0/TrendSwell.Setup.1.0.0.exe).
 2. Double-click it.
 3. If Windows shows a blue warning, click **More info** → **Run anyway**.
-4. TrendSwell opens by itself. You do not need Node.js, npm or any command.
+4. TrendSwell opens by itself.
+
+**On a Mac:**
+
+1. Open the Apple menu → **About This Mac** to see which chip you have.
+2. Download the file for your Mac:
+   - "Chip: Apple M1" or newer: [TrendSwell-1.0.0-arm64.dmg](https://github.com/getcurrentai/trendswell-opensource/releases/download/v1.0.0/TrendSwell-1.0.0-arm64.dmg)
+   - Intel: [TrendSwell-1.0.0.dmg](https://github.com/getcurrentai/trendswell-opensource/releases/download/v1.0.0/TrendSwell-1.0.0.dmg)
+3. Open the file and drag **TrendSwell** into **Applications**.
+4. Open **Applications** and double-click **TrendSwell**. If a message says it
+   cannot be checked, click **Done**.
+5. Open **System Settings** → **Privacy & Security**, scroll down and click
+   **Open Anyway**.
 
 Next: [Connect Claude](#2-connect-claude).
 
@@ -111,8 +129,13 @@ Mac:
 npm run dist:mac
 ```
 
-The installer is saved in the `dist` folder as `TrendSwell Setup 1.0.0.exe`.
-GitHub shows the same file with dots: `TrendSwell.Setup.1.0.0.exe`.
+The Windows installer must be made on Windows, and the Mac installers on a Mac.
+They are saved in the `dist` folder:
+
+- Windows: `TrendSwell Setup 1.0.0.exe` (GitHub shows it with dots:
+  `TrendSwell.Setup.1.0.0.exe`)
+- Mac: `TrendSwell-1.0.0-arm64.dmg` (Apple chip) and `TrendSwell-1.0.0.dmg`
+  (Intel chip)
 
 ## 2. Connect Claude
 
