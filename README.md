@@ -18,10 +18,9 @@ Choose **one** way:
 | **A. Installer** (easiest) | Windows | [TrendSwell.Setup.1.0.0.exe](https://github.com/getcurrentai/trendswell-opensource/releases/download/v1.0.0/TrendSwell.Setup.1.0.0.exe) |
 | | Mac with Apple chip (M1 or newer) | [TrendSwell-1.0.0-arm64.dmg](https://github.com/getcurrentai/trendswell-opensource/releases/download/v1.0.0/TrendSwell-1.0.0-arm64.dmg) |
 | | Mac with Intel chip | [TrendSwell-1.0.0.dmg](https://github.com/getcurrentai/trendswell-opensource/releases/download/v1.0.0/TrendSwell-1.0.0.dmg) |
-| **B. ZIP file** | Running the code, Windows or Mac | [trendswell-opensource.zip](https://github.com/getcurrentai/trendswell-opensource/releases/download/v1.0.0/trendswell-opensource.zip) |
-| **C. Git** | Developers | See [way C](#way-c-git) |
+| **B. ZIP file** | Running the code, Windows or Mac | [trendswell-opensource.zip](https://github.com/getcurrentai/trendswell-opensource/raw/main/trendswell-opensource.zip), see [way B](#way-b-zip-file) |
 
-All files are on the [Releases page](https://github.com/getcurrentai/trendswell-opensource/releases). If a link shows a "404" page, sign in
+The installers are on the [Releases page](https://github.com/getcurrentai/trendswell-opensource/releases). If a link shows a "404" page, sign in
 to a GitHub account that has access to this project.
 
 ### Way A: Installer
@@ -51,71 +50,75 @@ Next: [Connect Claude](#2-connect-claude).
 
 ### Way B: ZIP file
 
-You do not need Git, and on Windows you do not need to install Node.js first.
+All the code is in one file: **`trendswell-opensource.zip`**. Get it, unzip it
+and start it.
 
-**On Windows:**
+**Step 1: Get the ZIP file.** Either
+[download it here](https://github.com/getcurrentai/trendswell-opensource/raw/main/trendswell-opensource.zip),
+or use [Git](https://git-scm.com/downloads):
 
-1. Download [trendswell-opensource.zip](https://github.com/getcurrentai/trendswell-opensource/releases/download/v1.0.0/trendswell-opensource.zip).
-2. Right-click the file → **Extract All** → **Extract**. Do not start it from
-   inside the ZIP.
-3. Open the extracted `trendswell-opensource` folder, until you see the file
-   **`start-windows.cmd`**.
-4. Double-click **`start-windows.cmd`**. If Windows shows a warning, click
-   **More info** → **Run anyway**, or **Run**.
-5. Wait. It installs Node.js if it is missing, installs everything else, and
-   opens TrendSwell. The first time can take 10 minutes or more.
+```bash
+git clone https://github.com/getcurrentai/trendswell-opensource.git
+```
 
-**On a Mac:**
+```bash
+cd trendswell-opensource
+```
 
-1. Install [Node.js](https://nodejs.org/) (the **LTS** version).
-2. Download [trendswell-opensource.zip](https://github.com/getcurrentai/trendswell-opensource/releases/download/v1.0.0/trendswell-opensource.zip)
-   and double-click it to extract it.
-3. Open **Terminal**, type `cd` and a space, drag the `trendswell-opensource`
-   folder into the window and press **Enter**.
-4. Run this command:
+**Step 2: Unzip it.**
 
-   ```bash
-   bash start-mac.command
-   ```
+- Windows: right-click `trendswell-opensource.zip` → **Extract All** →
+  **Extract**. Do not start it from inside the ZIP.
+- Mac: double-click `trendswell-opensource.zip`.
 
-To open TrendSwell again later, start the same file again.
+Or use a command. Windows (PowerShell):
 
-### Way C: Git
+```powershell
+Expand-Archive trendswell-opensource.zip -DestinationPath .
+```
 
-1. Install [Git](https://git-scm.com/downloads) and open **PowerShell**
-   (Windows) or **Terminal** (Mac).
-2. Download the code:
+Mac:
 
-   ```bash
-   git clone https://github.com/getcurrentai/trendswell-opensource.git
-   ```
+```bash
+unzip trendswell-opensource.zip
+```
 
-3. Open the folder:
+**Step 3: Start it.** Open the unzipped `trendswell-opensource` folder, until
+you see the file `start-windows.cmd`.
 
-   ```bash
-   cd trendswell-opensource
-   ```
+- Windows: double-click **`start-windows.cmd`**. If Windows shows a warning,
+  click **More info** → **Run anyway**, or **Run**.
+- Mac: install [Node.js](https://nodejs.org/) (the **LTS** version) first, then
+  use the command below.
 
-4. Start it on Windows:
+Or use commands. Windows (PowerShell):
 
-   ```powershell
-   .\start-windows.cmd
-   ```
+```powershell
+cd trendswell-opensource
+```
 
-   Or on a Mac:
+```powershell
+.\start-windows.cmd
+```
 
-   ```bash
-   ./start-mac.command
-   ```
+Mac:
 
-If you already have [Node.js](https://nodejs.org/) 22.13 or newer, you can also
-use `npm run desktop`. Missing packages are installed automatically. You do not
-need a `.env` file.
+```bash
+cd trendswell-opensource
+```
+
+```bash
+bash start-mac.command
+```
+
+**Step 4: Wait.** It installs Node.js if it is missing (Windows), installs
+everything else and opens TrendSwell. The first time can take 10 minutes or
+more. To open TrendSwell again later, start the same file again.
 
 ### Make the installer yourself
 
 You need [Node.js](https://nodejs.org/) 22.13 or newer. Close TrendSwell, open a
-terminal in the **main project folder** (not in `desktop`) and run one command.
+terminal in the **unzipped `trendswell-opensource` folder** (not in `desktop`) and run one command.
 
 Windows:
 
@@ -200,7 +203,7 @@ keys in the code or share them.
 | Windows says "running scripts is disabled" | Type `npm.cmd` instead of `npm` |
 | `npm` is not recognized | Run `.\start-windows.cmd` (Mac: `./start-mac.command`), then reopen the terminal |
 | `git` is not recognized | Install [Git](https://git-scm.com/downloads), then reopen the terminal |
-| `'next' is not recognized` | Download the latest code with `git pull`, then run the command again |
+| `'next' is not recognized` | Download the latest ZIP file, unzip it and start it again |
 | Mac blocks the app | **System Settings → Privacy & Security → Open Anyway** |
 | Claude cannot reach TrendSwell | Open TrendSwell and keep it open |
 | The key does not match | TrendSwell → **Claude add-on** → **Make a new key**, then paste it in Claude |
@@ -221,4 +224,4 @@ keys in the code or share them.
 | `npm run setup` | Installs everything without starting (the other commands do this by themselves) |
 | `npm test` | Runs the tests |
 
-How your keys and data are protected: [SECURITY.md](SECURITY.md)
+How your keys and data are protected: see `SECURITY.md` in the ZIP file.
