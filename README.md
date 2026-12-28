@@ -11,83 +11,93 @@ Claude can also save its web research in TrendSwell.
 
 ## 1. Run the desktop app
 
-### Download the installer (easiest)
+Choose **one** way:
 
-| File | Download |
-|---|---|
-| Windows app | [TrendSwell.Setup.1.0.0.exe](https://github.com/getcurrentai/trendswell-opensource/releases/download/v1.0.0/TrendSwell.Setup.1.0.0.exe) |
-| Claude add-on | [TrendSwell.mcpb](https://github.com/getcurrentai/trendswell-opensource/releases/download/v1.0.0/TrendSwell.mcpb) |
-| All versions | [Releases page](https://github.com/getcurrentai/trendswell-opensource/releases) |
+| Way | Best for | Download |
+| --- | --- | --- |
+| **A. Installer** (easiest) | Windows users | [TrendSwell.Setup.1.0.0.exe](https://github.com/getcurrentai/trendswell-opensource/releases/download/v1.0.0/TrendSwell.Setup.1.0.0.exe) |
+| **B. ZIP file** | Running the code, Windows or Mac | [trendswell-opensource.zip](https://github.com/getcurrentai/trendswell-opensource/releases/download/v1.0.0/trendswell-opensource.zip) |
+| **C. Git** | Developers | See [way C](#way-c-git) |
 
-If a link shows a "404" page, sign in to a GitHub account that has access to
-this project.
+All files are on the [Releases page](https://github.com/getcurrentai/trendswell-opensource/releases). If a link shows a "404" page, sign in
+to a GitHub account that has access to this project.
 
-Double-click **`TrendSwell.Setup.1.0.0.exe`**. If Windows shows a blue
-warning, click **More info** → **Run anyway**. TrendSwell opens by itself.
-You do not need Node.js, npm or any command. Continue with
-[Connect Claude](#2-connect-claude).
+### Way A: Installer
 
-### Run it from the code
+1. Download [TrendSwell.Setup.1.0.0.exe](https://github.com/getcurrentai/trendswell-opensource/releases/download/v1.0.0/TrendSwell.Setup.1.0.0.exe).
+2. Double-click it.
+3. If Windows shows a blue warning, click **More info** → **Run anyway**.
+4. TrendSwell opens by itself. You do not need Node.js, npm or any command.
 
-**Step 1: Download the code.** Install [Git](https://git-scm.com/downloads),
-open **PowerShell** (Windows) or **Terminal** (Mac) and run:
+Next: [Connect Claude](#2-connect-claude).
 
-```bash
-git clone https://github.com/getcurrentai/trendswell-opensource.git
-```
+### Way B: ZIP file
 
-If GitHub asks you to sign in, use an account that has access to this project.
+You do not need Git, and on Windows you do not need to install Node.js first.
 
-**Step 2: Open the project folder:**
+**On Windows:**
 
-```bash
-cd trendswell-opensource
-```
+1. Download [trendswell-opensource.zip](https://github.com/getcurrentai/trendswell-opensource/releases/download/v1.0.0/trendswell-opensource.zip).
+2. Right-click the file → **Extract All** → **Extract**. Do not start it from
+   inside the ZIP.
+3. Open the extracted `trendswell-opensource` folder, until you see the file
+   **`start-windows.cmd`**.
+4. Double-click **`start-windows.cmd`**. If Windows shows a warning, click
+   **More info** → **Run anyway**, or **Run**.
+5. Wait. It installs Node.js if it is missing, installs everything else, and
+   opens TrendSwell. The first time can take 10 minutes or more.
 
-**Step 3: Start it.** You do not need to install Node.js or npm first.
+**On a Mac:**
 
-Windows:
+1. Install [Node.js](https://nodejs.org/) (the **LTS** version).
+2. Download [trendswell-opensource.zip](https://github.com/getcurrentai/trendswell-opensource/releases/download/v1.0.0/trendswell-opensource.zip)
+   and double-click it to extract it.
+3. Open **Terminal**, type `cd` and a space, drag the `trendswell-opensource`
+   folder into the window and press **Enter**.
+4. Run this command:
 
-```powershell
-.\start-windows.cmd
-```
+   ```bash
+   bash start-mac.command
+   ```
 
-Mac:
+To open TrendSwell again later, start the same file again.
 
-```bash
-./start-mac.command
-```
+### Way C: Git
 
-You can also double-click the file instead. It does everything in this order:
+1. Install [Git](https://git-scm.com/downloads) and open **PowerShell**
+   (Windows) or **Terminal** (Mac).
+2. Download the code:
 
-1. Installs Node.js (npm is included) if it is missing or too old. If Windows
-   asks for permission, click **Yes**.
-2. Installs the packages that are missing.
-3. Opens TrendSwell.
+   ```bash
+   git clone https://github.com/getcurrentai/trendswell-opensource.git
+   ```
 
-The first time can take 10 minutes or more. Use the same command every time you
-want to open TrendSwell. On a Mac without [Homebrew](https://brew.sh/), install
-[Node.js](https://nodejs.org/) yourself first.
+3. Open the folder:
 
-### Or use npm commands
+   ```bash
+   cd trendswell-opensource
+   ```
 
-You need [Node.js](https://nodejs.org/) 22.13 or newer (npm is included). Run
-all commands in the **main project folder**, not in `desktop`:
+4. Start it on Windows:
 
-```bash
-cd trendswell-opensource
-```
+   ```powershell
+   .\start-windows.cmd
+   ```
 
-```bash
-npm run desktop
-```
+   Or on a Mac:
 
-Missing packages are installed automatically. You do not need a `.env` file.
+   ```bash
+   ./start-mac.command
+   ```
 
-### Make the installer
+If you already have [Node.js](https://nodejs.org/) 22.13 or newer, you can also
+use `npm run desktop`. Missing packages are installed automatically. You do not
+need a `.env` file.
 
-Close TrendSwell first, then run the command for your computer in the main
-project folder.
+### Make the installer yourself
+
+You need [Node.js](https://nodejs.org/) 22.13 or newer. Close TrendSwell, open a
+terminal in the **main project folder** (not in `desktop`) and run one command.
 
 Windows:
 
@@ -144,7 +154,7 @@ to your personal instructions:
 ## 3. Which keys do I need?
 
 | What you want to do | Keys you need |
-|---|---|
+| --- | --- |
 | Open the desktop app | **None** |
 | Save Claude's research in TrendSwell | **Only the add-on key.** It is free and TrendSwell makes it for you ([step 2](#2-connect-claude)). |
 | Use **Trend Search** inside TrendSwell | **The 3 keys below.** These services charge you for use. |
@@ -152,7 +162,7 @@ to your personal instructions:
 **The 3 keys for Trend Search** (you need all three):
 
 | | Key | What it does | Get it here |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | **OpenAI** *or* **OpenRouter** (only one) | Suggests keywords | [OpenAI](https://platform.openai.com/api-keys) or [OpenRouter](https://openrouter.ai/keys) |
 | 2 | **DataForSEO** (API login and API password) | Shows how often people search | [DataForSEO](https://app.dataforseo.com/?aff=195528) |
 | 3 | **RapidAPI** (Web Search Autocomplete) | Finds longer keywords | [RapidAPI](https://rapidapi.com/letscrape-6bRBa3QguO5/api/web-search-autocomplete) |
@@ -163,7 +173,7 @@ keys in the code or share them.
 ## 4. Fix problems
 
 | Problem | What to do |
-|---|---|
+| --- | --- |
 | Windows says "running scripts is disabled" | Type `npm.cmd` instead of `npm` |
 | `npm` is not recognized | Run `.\start-windows.cmd` (Mac: `./start-mac.command`), then reopen the terminal |
 | `git` is not recognized | Install [Git](https://git-scm.com/downloads), then reopen the terminal |
@@ -177,7 +187,7 @@ keys in the code or share them.
 ## 5. All commands
 
 | Command | What it does |
-|---|---|
+| --- | --- |
 | `.\start-windows.cmd` | Windows: installs Node.js if needed, then opens the desktop app |
 | `./start-mac.command` | Mac: the same |
 | `npm run desktop` | Opens the desktop app |
