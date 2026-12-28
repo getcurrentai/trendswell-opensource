@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  padding: 0px;
+  margin: 0px;
+}
+
+.input .ant-input {
+  width: 100% !important;
+}
+
+.footerBg {
+  background-image: url("/Assets/Images/footer-bg.png");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.trendsbg {
+  background-image: url("/Assets/Images/trend-bg.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.ant-spin-nested-loading {
+  width: 100% !important;
+}
+
+.ReactFlagsSelect-module_selectBtn__19wW7 {
+  padding: 0px 10px !important;
+  border-radius: 7px !important;
+  border: 1px solid #d9d9d9 !important;
+  background-color: #fff !important;
+}
+
+.ReactFlagsSelect-module_flagsSelect__2pfa2 {
+  padding-bottom: 0px !important;
+}
+
+/* ScrollBar */
+.widthCustomScrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+  border-radius: 10px;
+}
+
+.widthCustomScrollbar::-webkit-scrollbar-track {
+  display: none;
+}
+
+.widthCustomScrollbar::-webkit-scrollbar-thumb {
+  background: #ebeff8;
+  border-radius: 10px;
+}
+
+.ant-modal .ant-modal-content {
+  border-radius: 30px !important;
+}
+
+.input_icon .anticon svg {
+  color: #000 !important;
+  font-size: 15px;
+}
+
+.custom-styles {
+  --ReactInputVerificationCode-itemWidth: 4rem;
+  --ReactInputVerificationCode-itemHeight: 4rem;
+}
+
+.custom-styles .ReactInputVerificationCode__item {
+  position: relative;
+  color: black;
+  font-weight: 500;
+}
+
+.card_container {
+  overflow-y: auto;
+  min-height: 388px;
+  padding-right: 2px
+    /* Set a max height if you want to control when scrolling happens */
+}
+
+.card_container::-webkit-scrollbar {
+  width: 3px;
+  background: #888;
+  border-radius: 10px;
+}

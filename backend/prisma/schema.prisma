@@ -1,0 +1,163 @@
+// TrendSwell desktop schema (SQLite).
+// There are no users: everything belongs to the one person using this computer.
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  // Only used by the Prisma CLI. At runtime the app passes the real database
+  // path (inside the user's app-data folder) to PrismaClient directly.
+  url      = env("DATABASE_URL")
+}
+
+model Location {
+  id                 Int     @id @default(autoincrement())
+  locationCode       Int
+  locationName       String
+  countryIsoCode     String
+  locationCodeParent Int?
+  locationType       String
+  // JSON array of "Language-code" strings, e.g. ["English-en"]
+  languages          String
+
+  @@index([locationName])
+  @@index([locationType])
+}
+
+// Single row (id = 1). Every secret value is stored encrypted (AES-256-GCM).
+model UserKeys {
+  id              Int      @id @default(1)
+  aiProvider      String   @default("openai") // "openai" or "openrouter"
+  openaikey       String?
+  openaiOrg       String?
+  openrouterKey   String?
+  dataSeoUsername String?
+  dataSeoPassword String?
+  rapidApiKey     String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// One row per webhook the user has added. The URL is stored encrypted.
+model Webhook {
+  id            Int       @id @default(autoincrement())
+  name          String    @default("")
+  url           String
+  enabled       Boolean   @default(true)
+  lastStatus    String? // "success" or "error"
+  lastMessage   String?
+  lastAttemptAt DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model History {
+  id            Int      @id @default(autoincrement())
+  searchKeyword String
+  aiProvider    String?
+  aiModel       String?
+  description   String?
+  goal          String?
+  aiStrength    String?
+  region        String?
+  // "search": keyword volumes (from the app or Claude)
+  // "web":    Claude's own web research, saved through the add-on
+  kind          String   @default("search")
+  Graph         Graph[]
+  Queries       ResearchQuery[]
+  Sources       ResearchSource[]
+  Keywords      ResearchKeyword[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @default(now())
+}
+
+model ResearchQuery {
+  id        Int     @id @default(autoincrement())
+  History   History @relation(fields: [historyId], references: [id], onDelete: Cascade)
+  historyId Int
+  query     String
+  position  Int     @default(0)
+
+  @@index([historyId])
+}
+
+model ResearchSource {
+  id        Int     @id @default(autoincrement())
+  History   History @relation(fields: [historyId], references: [id], onDelete: Cascade)
+  historyId Int
+  url       String
+  title     String  @default("")
+  snippet   String?
+  query     String?
+  position  Int     @default(0)
+
+  @@index([historyId])
+}
+
+model ResearchKeyword {
+  id        Int     @id @default(autoincrement())
+  History   History @relation(fields: [historyId], references: [id], onDelete: Cascade)
+  historyId Int
+  keyword   String
+  note      String?
+  position  Int     @default(0)
+
+  @@index([historyId])
+}
+
+model Graph {
+  id              Int             @id @default(autoincrement())
+  keyword         String
+  competition     String?
+  pinned          Boolean?        @default(false)
+  cpc             String?
+  volumeGrowth    Float?
+  tagName         String?
+  aiStrength      String?
+  locationType    String?         @default("Country")
+  language        String?
+  searchVolume    Int?
+  trending        Boolean         @default(false)
+  Like            Like[]
+  History         History         @relation(fields: [historyId], references: [id], onDelete: Cascade)
+  historyId       Int
+  MonthlySearches MonthlySearch[]
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @default(now())
+
+  @@index([historyId])
+}
+
+model Like {
+  id        Int      @id @default(autoincrement())
+  Graph     Graph    @relation(fields: [graphId], references: [id], onDelete: Cascade)
+  graphId   Int      @unique
+  createdAt DateTime @default(now())
+}
+
+model MonthlySearch {
+  id           Int      @id @default(autoincrement())
+  year         Int
+  month        Int
+  trending     Boolean  @default(false)
+  searchVolume String?
+  Graph        Graph    @relation(fields: [graphId], references: [id], onDelete: Cascade)
+  graphId      Int
+  createdAt    DateTime @default(now())
+
+  @@index([graphId])
+}
+
+// Access for the Claude Desktop add-on. Single row (id = 1).
+// Only a fingerprint (SHA-256) of the add-on key is stored, never the key.
+model AddonAccess {
+  id        Int      @id @default(1)
+  enabled   Boolean  @default(false)
+  keyHash   String?
+  keyHint   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

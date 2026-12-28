@@ -1,0 +1,8 @@
+scripts/
+package-lock.json
+node_modules/**/*.map
+node_modules/**/*.d.ts
+node_modules/**/*.d.mts
+node_modules/**/*.d.cts
+node_modules/**/*.md
+node_modules/zod/src/

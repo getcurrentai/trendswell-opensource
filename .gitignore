@@ -1,0 +1,32 @@
+# dependencies
+node_modules/
+# the main folder has no packages of its own
+/package-lock.json
+
+# build output
+frontend/.next/
+frontend/out/
+backend/generated/
+backend/prisma/schema.dist.prisma
+dist/
+
+# secrets and local data: none of these belong in the repository
+.env
+.env.*
+!.env.example
+*.db
+*.db-shm
+*.db-wal
+secret.key
+secret.key.enc
+*.pem
+*.p12
+*.key
+
+# misc
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+.vscode/
+.idea/

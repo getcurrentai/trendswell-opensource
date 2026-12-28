@@ -1,0 +1,13 @@
+<svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_599_9500" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+<circle cx="36" cy="36" r="36" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask0_599_9500)">
+<rect width="72" height="72" fill="#009B77"/>
+<path d="M72 72L-3.14722e-06 72L72 0L72 72Z" fill="#DD2033"/>
+<rect width="32" height="74" transform="matrix(0.707107 0.707107 0.707107 -0.707107 -0.476562 50.8491)" fill="#FBD381"/>
+<rect x="17.9062" y="69.0537" width="20" height="72.5417" transform="rotate(-135 17.9062 69.0537)" fill="#31373D"/>
+<path d="M16.8589 44.7697L18.9867 50.2698L15.5234 54.748L21.3169 54.6841L24.6764 59.5797L25.8156 53.7264L31.6688 52.5873L26.7732 49.2278L26.8371 43.4343L22.359 46.8976L16.8589 44.7697Z" fill="#F5F7F8"/>
+<path d="M44.9717 16.6569L47.0995 22.1571L43.6362 26.6352L49.4297 26.5713L52.7892 31.4669L53.9283 25.6136L59.7816 24.4745L54.886 21.115L54.9499 15.3215L50.4718 18.7848L44.9717 16.6569Z" fill="#F5F7F8"/>
+</g>
+</svg>
