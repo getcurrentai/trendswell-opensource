@@ -1,0 +1,13 @@
+<svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_599_10511" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+<circle cx="36" cy="36" r="36" transform="matrix(1 0 0 -1 0 72)" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask0_599_10511)">
+<rect width="27" height="72" transform="matrix(-4.37114e-08 1 1 4.37114e-08 0 0)" fill="#DD2033"/>
+<rect width="27" height="72" transform="matrix(-4.37114e-08 1 1 4.37114e-08 0 45)" fill="#008259"/>
+<path d="M71.9985 27H50.7983L14.7983 0H7.39844V72H14.7983L50.7983 45L71.9985 45V27Z" fill="#31373D"/>
+<path d="M72.001 39H48.8008L4.80078 72V0L48.8008 33H72.001V39Z" fill="#F1B434"/>
+<path d="M21.6016 36C21.6016 38.2091 19.8107 40 17.6016 40C15.3924 40 13.6016 38.2091 13.6016 36C13.6016 33.7909 15.3924 32 17.6016 32C19.8107 32 21.6016 33.7909 21.6016 36Z" fill="#31373D"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M-4.39844 0L43.6016 36L-4.39844 72V0ZM27.6016 36C27.6016 41.5228 23.1244 46 17.6016 46C12.0787 46 7.60156 41.5228 7.60156 36C7.60156 30.4772 12.0787 26 17.6016 26C23.1244 26 27.6016 30.4772 27.6016 36Z" fill="#31373D"/>
+</g>
+</svg>

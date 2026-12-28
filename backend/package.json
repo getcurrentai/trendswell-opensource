@@ -1,0 +1,30 @@
+{
+  "name": "trendswell-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TrendSwell local backend (Express + Prisma + SQLite)",
+  "main": "server.js",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js --dev-origin=http://localhost:3000",
+    "postinstall": "prisma generate",
+    "generate": "prisma generate",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3",
+    "axios": "^1.13.0",
+    "dayjs": "^1.11.13",
+    "express": "^4.21.2",
+    "json2csv": "^6.0.0-alpha.2",
+    "openai": "^6.37.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "prisma": "6.19.3"
+  }
+}

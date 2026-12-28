@@ -1,0 +1,6 @@
+# Keep the same line endings on Mac, Windows and Linux
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.ico binary
+*.mp4 binary

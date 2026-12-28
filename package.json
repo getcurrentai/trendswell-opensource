@@ -1,0 +1,24 @@
+{
+  "name": "trendswell",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TrendSwell: keyword and trend research that runs on your own computer",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "build": "npm run build --prefix frontend",
+    "start": "node scripts/setup.js web && npm start --prefix backend",
+    "test": "npm test --prefix backend",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "desktop:setup": "node scripts/setup.js packages",
+    "desktop": "npm start --prefix desktop",
+    "dist:mac": "npm run dist:mac --prefix desktop",
+    "dist:win": "npm run dist:win --prefix desktop",
+    "addon:pack": "npm run pack --prefix claude-addon",
+    "postinstall": "node scripts/setup.js"
+  }
+}
