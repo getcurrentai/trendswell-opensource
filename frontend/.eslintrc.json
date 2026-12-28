@@ -1,0 +1,28 @@
+{
+  "extends": ["airbnb", "next"],
+  "rules": {
+    "react/prop-types": "off",
+    "react/jsx-filename-extension": "off",
+    "react/react-in-jsx-scope": "off",
+    "react/jsx-props-no-spreading": "off",
+    "jsx-a11y/click-events-have-key-events": "off",
+    "jsx-a11y/no-static-element-interactions": "off",
+    "no-unused-vars": [
+      "error",
+      { "varsIgnorePattern": "^_", "argsIgnorePattern": "^_" }
+    ],
+    "jsx-a11y/media-has-caption": "off",
+    "import/no-named-as-default": "off",
+    "import/no-named-as-default-member": "off",
+    "react/no-array-index-key": "off",
+    "react/jsx-no-useless-fragment": "off",
+    "react/no-unstable-nested-components": "off",
+    "no-nested-ternary": "off",
+    "no-undef": "off",
+    "radix": "off",
+    "no-duplicate-imports": "error",
+    "import/no-unresolved": "error",
+    "linebreak-style": "off",
+    "quotes": "off"
+  }
+}

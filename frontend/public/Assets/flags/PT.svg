@@ -1,0 +1,12 @@
+<svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_599_10016" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+<circle cx="36" cy="36" r="36" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask0_599_10016)">
+<rect width="28" height="72" fill="#005B33"/>
+<rect x="28" width="44" height="72" fill="#DD2033"/>
+<circle cx="27.3984" cy="36" r="14" fill="#F1B434"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M18.3984 28V37.8219C18.3984 41.7754 20.7982 45.3332 24.4638 46.8143C26.3463 47.5749 28.4506 47.5749 30.333 46.8143C33.9987 45.3332 36.3984 41.7754 36.3984 37.8219V28H18.3984Z" fill="#F5F7F8"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M32.3984 32H22.3984V37.8219C22.3984 40.1449 23.8085 42.2353 25.9623 43.1056C26.8836 43.4778 27.9133 43.4778 28.8346 43.1056C30.9884 42.2353 32.3984 40.1449 32.3984 37.8219V32ZM18.3984 28V37.8219C18.3984 41.7754 20.7982 45.3332 24.4638 46.8143C26.3463 47.5749 28.4506 47.5749 30.333 46.8143C33.9987 45.3332 36.3984 41.7754 36.3984 37.8219V28H18.3984Z" fill="#DD2033"/>
+</g>
+</svg>
