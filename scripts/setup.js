@@ -27,6 +27,12 @@ if (major < 22 || (major === 22 && minor < 13)) {
   process.exit(1);
 }
 
+// "npm run ... --prefix <folder>" hands its folder down to every npm started
+// from here. npm install then adds the package to itself as a dependency.
+Object.keys(process.env)
+  .filter((name) => /^npm_config_(local_)?prefix$/i.test(name))
+  .forEach((name) => delete process.env[name]);
+
 const run = (command, folder) => {
   try {
     execSync(command, { cwd: path.join(root, folder), stdio: 'inherit' });
