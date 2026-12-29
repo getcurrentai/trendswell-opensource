@@ -9,14 +9,8 @@ const { Header, Content, Sider } = Layout;
 
 const menuItems = [
   {
-    label: "Home",
-    path: "/dashboard",
-    activeIcon: "/Assets/Images/homeA.svg",
-    icon: "/Assets/Images/home.svg",
-  },
-  {
     label: "Trend Search",
-    path: "/trend-search",
+    path: "/",
     alsoActiveOn: ["/result-research"],
     activeIcon: "/Assets/Images/tsearch.svg",
     icon: "/Assets/Images/search-normal.svg",
