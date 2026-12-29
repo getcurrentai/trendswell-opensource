@@ -1,6 +1,6 @@
 import React from 'react';
-import MainLayout from '../../components/Shared/MainLayout/MainLayout';
-import TrendSearch from '../../components/TrendSearch/TrendSearch';
+import MainLayout from '../components/Shared/MainLayout/MainLayout';
+import TrendSearch from '../components/TrendSearch/TrendSearch';
 
 function index() {
   return (

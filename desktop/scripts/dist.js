@@ -25,6 +25,11 @@ if (arch !== undefined && !['arm64', 'x64'].includes(arch)) {
 }
 
 const root = path.join(__dirname, '..', '..');
+
+// See scripts/setup.js: npm must not inherit the folder of the outer command.
+Object.keys(process.env)
+  .filter((name) => /^npm_config_(local_)?prefix$/i.test(name))
+  .forEach((name) => delete process.env[name]);
 const run = (command, cwd, env = {}) => {
   console.log(`\n> ${command}   (in ${path.relative(root, cwd) || '.'})`);
   try {
@@ -44,7 +49,7 @@ const run = (command, cwd, env = {}) => {
   );
   const deps = { ...pkg.dependencies, ...pkg.devDependencies };
   const selfLinks = Object.keys(deps).filter((name) =>
-    String(deps[name]).startsWith('file:..')
+    String(deps[name]).startsWith('file:')
   );
   if (selfLinks.length !== 0) {
     console.error(
