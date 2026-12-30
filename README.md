@@ -198,3 +198,7 @@ keys in the code or share them.
 | `npm test` | Runs the tests |
 
 How your keys and data are protected: [SECURITY.md](SECURITY.md)
+
+## License
+
+TrendSwell is open source under the [MIT License](LICENSE).

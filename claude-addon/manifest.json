@@ -8,6 +8,7 @@
   "author": {
     "name": "TrendSwell"
   },
+  "license": "MIT",
   "icon": "icon.png",
   "server": {
     "type": "node",

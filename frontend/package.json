@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "TrendSwell frontend (Next.js, exported as static files)",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "engines": {
     "node": ">=22.13"
   },

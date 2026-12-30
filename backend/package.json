@@ -4,7 +4,7 @@
   "private": true,
   "description": "TrendSwell local backend (Express + Prisma + SQLite)",
   "main": "server.js",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js --dev-origin=http://localhost:3000",
