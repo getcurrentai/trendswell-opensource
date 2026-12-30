@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "TrendSwell: keyword and trend research that runs on your own computer",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "engines": {
     "node": ">=22.13"
   },
