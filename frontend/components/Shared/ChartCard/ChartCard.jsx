@@ -166,10 +166,6 @@ function ChartCard({
             className="flex justify-between items-center mt-2"
             onClick={showModal}
           >
-            {/* <div className="bg-[#93DFC03a] font-medium text-[#4FCE9A]
-w-fit px-5 py-1 rounded-full">
-              {item?.tagName}
-            </div> */}
             <div className="bg-[#4180FF2a] font-medium text-[#4180FF] w-fit px-5 py-1 rounded-full">
               {item?.volumeGrowth?.toFixed(2)}%{" "}
               <UpSquareFilled className="!text-[#4180FF] ml-1 text-[15px]" />
@@ -232,12 +228,10 @@ w-fit px-5 py-1 rounded-full">
                       />
                     </linearGradient>
                   </defs>
-                  {/* <CartesianGrid strokeDasharray="3 3" /> */}
                   <XAxis
                     dataKey="year"
                     ticks={uniqueYears} // Use unique years as ticks
                     tickFormatter={(tick) => `${tick}`} // Format tick labels
-                    // padding={{ right: 30 }}
                   />
                   <YAxis />
                   <Tooltip
@@ -256,19 +250,6 @@ w-fit px-5 py-1 rounded-full">
                     }}
                     formatter={(value) => value}
                   />
-                  {/* <Tooltip
-                  labelFormatter={(value, sv) => (
-                    <span className="text-[black]">
-                      <span>
-                        {value} &nbsp;
-                        {sv[0] && sv[0]?.payload?.year}
-                      </span>
-                      <br />
-                      <span>{sv[0] && sv[0]?.payload?.uv}</span>
-                    </span>
-                  )}
-                  formatter={(value) => value}
-                /> */}
                   <Area
                     type="monotone"
                     dataKey="uv"

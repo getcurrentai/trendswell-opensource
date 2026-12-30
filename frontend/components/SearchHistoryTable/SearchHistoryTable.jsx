@@ -78,17 +78,6 @@ function SearchHistoryTable() {
       key: "date",
       sorter: (a, b) => new Date(a.date) - new Date(b.date),
     },
-    // {
-    //   title: "Topic",
-    //   dataIndex: "topic",
-    //   key: "topic",
-    //   sorter: (a, b) => {
-    //     if (a.topic && b.topic) {
-    //       return a.topic.localeCompare(b.topic);
-    //     }
-    //     return 0;
-    //   },
-    // },
     {
       title: "Region",
       dataIndex: "region",

@@ -78,21 +78,4 @@ router.get(
   }
 );
 
-router.get(
-  '/:graphId',
-  validate({ params: z.object({ graphId: id }) }),
-  async (req, res, next) => {
-    try {
-      const graph = await db().graph.findUnique({
-        where: { id: req.valid.params.graphId },
-        include: { MonthlySearches: { orderBy: { id: 'asc' } } },
-      });
-      if (!graph) return res.status(404).json({ message: 'Graph not found!' });
-      return res.status(200).json(graph);
-    } catch (error) {
-      return next(error);
-    }
-  }
-);
-
 module.exports = router;
