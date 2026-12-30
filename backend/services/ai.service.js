@@ -143,7 +143,6 @@ const webSearchAutocomplete = async ({
   searchText,
   region,
   languageCode,
-  queries,
 }) => {
   try {
     const response = await axios.request({
@@ -155,7 +154,7 @@ const webSearchAutocomplete = async ({
         'X-RapidAPI-Host': 'web-search-autocomplete.p.rapidapi.com',
       },
       data: {
-        queries: queries || ALPHABET.map((letter) => `${searchText} ${letter}`),
+        queries: ALPHABET.map((letter) => `${searchText} ${letter}`),
         region,
         language: languageCode,
         user_agent: 'desktop',

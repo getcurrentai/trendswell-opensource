@@ -48,23 +48,6 @@ function Index() {
 
   const graphs = response?.graphs?.map((graph) => ({ ...graph, liked: true }));
 
-  // const [alteredGraph, setAlteredGraph] = useState(
-  //   data?.graphs?.map((graph) => ({
-  //     ...graph,
-  //     liked: true,
-  //   })),
-  // );
-
-  // useEffect(() => {
-  //   setAlteredGraph(
-  //     data?.graphs?.map((graph) => ({
-  //       ...graph,
-  //       liked: true,
-  //     })),
-  //   );
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [data]);
-
   const handlePageChange = (page) => {
     setCurrentPage(page);
     setSkip((page - 1) * 10);

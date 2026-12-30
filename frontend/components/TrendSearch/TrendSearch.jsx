@@ -11,7 +11,6 @@ import { useMutation, useQuery } from "react-query";
 import { useRouter } from "next/router";
 import Image from "next/image";
 import PageTitle from "../Shared/PageTitle/PageTitle";
-// import BestPractices from "../Shared/BestPractices/BestPractices";
 import getGptKeywords, { getDataSeo } from "../../services/gpt";
 import gettingKeywordsGptTurbo from "../../utils/ai.utils";
 import { userKeysService } from "../../services/userkeys.services";
@@ -125,9 +124,7 @@ function TrendSearch() {
           longTailKeywords,
           languageCode,
           region,
-          // countryCode,
           aiStrength,
-          // locationCode,
           languageName,
           aiProvider,
           aiModel: currentAiModel,
@@ -167,7 +164,6 @@ function TrendSearch() {
           const filteredFinalTags =
             finalTags && finalTags.filter((tag) => tag.keyword !== undefined);
           const invalidChars = /[^\p{L}\p{N}\s]/gu;
-          // const invalidChars = /[^\w\s]/g;
           const finalTagsWithoutInvalidChars =
             filteredFinalTags &&
             filteredFinalTags.map((item) => ({
@@ -210,11 +206,9 @@ function TrendSearch() {
             uniqueKeywords: shortWordsArray,
             languageCode,
             locationName: region,
-            // countryIsoCode: countryCode,
             finalTagsWithoutInvalidChars,
             searchText,
             aiStrength,
-            // locationCode,
             languageName,
             aiProvider,
             aiModel: currentAiModel,
@@ -225,7 +219,6 @@ function TrendSearch() {
           const filteredFinalTags =
             finalTags && finalTags.filter((tag) => tag.keyword !== undefined);
           const invalidChars = /[^\p{L}\p{N}\s]/gu;
-          // const invalidChars = /[^\w\s]/g;
           const finalTagsWithoutInvalidChars =
             filteredFinalTags &&
             filteredFinalTags.map((item) => ({
@@ -264,11 +257,9 @@ function TrendSearch() {
             uniqueKeywords: shortWordsArray,
             languageCode,
             locationName: region,
-            // countryIsoCode: countryCode,
             finalTagsWithoutInvalidChars,
             searchText,
             aiStrength,
-            // locationCode,
             languageName,
             aiProvider,
             aiModel: currentAiModel,
@@ -330,10 +321,7 @@ function TrendSearch() {
   const getKeywordsFromAi = async () => {
     gptMutate({
       searchText,
-      // region: countryData.region,
       region: locationData?.region,
-      // countryCode: countryData.countryCode,
-      // locationCode: countryData.locationCode,
       language: locationData?.language,
       languageCode: locationData?.languageCode,
       examples: exampleText,
@@ -521,8 +509,6 @@ function TrendSearch() {
                   { label: "GPT-4.1 Mini", value: "gpt-4.1-mini" },
                   { label: "GPT-4o", value: "gpt-4o" },
                   { label: "GPT-4o Mini", value: "gpt-4o-mini" },
-                  // { label: "GPT-3.5 Turbo", value: "gpt-3.5-turbo" },
-                  // { label: "GPT-3.5 Turbo 16K", value: "gpt-3.5-turbo-16k" },
                 ]}
               />
             </div>
@@ -535,9 +521,6 @@ function TrendSearch() {
                 !locationData?.region ||
                 !locationData?.language ||
                 !aiStrength ||
-                // !exampleText[0] ||
-                // !exampleText[1] ||
-                // !exampleText[2] ||
                 !searchText ||
                 isLoading ||
                 missingKeys.length !== 0
@@ -548,8 +531,6 @@ function TrendSearch() {
           </div>
         </div>
       </div>
-      {/* these two components are switched off for now */}
-      {/* <BestPractices /> */}
 
       {/* This is the modal for loading screen */}
       <Modal

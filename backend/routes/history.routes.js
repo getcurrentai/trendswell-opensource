@@ -117,8 +117,7 @@ router.get(
 );
 
 // Results of one search, one page at a time.
-// This was the SQL-injection point in the hosted version. It now uses the
-// Prisma query builder only: no SQL text is assembled anywhere.
+// Uses the Prisma query builder only: no SQL text is assembled anywhere.
 router.post(
   '/graph',
   validate({
